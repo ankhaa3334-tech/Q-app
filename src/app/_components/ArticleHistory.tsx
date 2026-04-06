@@ -44,6 +44,7 @@ export default function ArticleHistory({
   const [contentData, setContentData] = useState<string>("");
   const [summaryData, setSummaryData] = useState<string>("");
   const [titleData, setTitleData] = useState<string>("");
+  const [quizError, setQuizError] = useState<string>("");
   console.log("Fetching article with ID:", selectedArticleId);
   useEffect(() => {
     const fetchArticle = async () => {
@@ -55,20 +56,24 @@ export default function ArticleHistory({
 
       try {
         setLoading(true);
+        setQuizError("");
         const response = await axios.get(`/api/article/${articleId}`);
-        const articleArray = response.data.article;
-        console.log("Fetched article data:", articleArray);
-        if (articleArray.length > 0) {
-          const article = articleArray[0];
+        const article = response.data.article;
+        console.log("Fetched article data:", article);
+        if (article) {
           setContentData(article.content);
           setSummaryData(article.summary);
           setTitleData(article.title);
         } else {
           console.warn("No article found");
+          setContentData("");
+          setSummaryData("");
+          setTitleData("");
         }
         setLoading(false);
       } catch (error) {
         console.error("Error fetching article data:", error);
+        setQuizError("Article мэдээлэл ачааллаж чадсангүй.");
       } finally {
         setLoading(false);
       }
@@ -77,9 +82,15 @@ export default function ArticleHistory({
   }, [selectedArticleId]);
 
   const handleTakeQuiz = async () => {
-    const content = contentData;
+    const content = contentData.trim();
     if (loading) return;
+    if (!content) {
+      setQuizError("Quiz үүсгэхийн тулд article content хэрэгтэй байна.");
+      return;
+    }
+
     setLoading(true);
+    setQuizError("");
     try {
       const response = await axios.post("/api/generate/quizzes", {
         content,
@@ -92,6 +103,13 @@ export default function ArticleHistory({
       console.log("response from histoty", parsedQuiz);
     } catch (err) {
       console.error(err);
+      if (axios.isAxiosError(err)) {
+        setQuizError(
+          err.response?.data?.error || "Quiz үүсгэх үед алдаа гарлаа."
+        );
+      } else {
+        setQuizError("Quiz үүсгэх үед алдаа гарлаа.");
+      }
     } finally {
       setLoading(false);
     }
@@ -151,6 +169,12 @@ export default function ArticleHistory({
               <div className="line-clamp-5">{contentData}</div>
             </div>
 
+            {quizError ? (
+              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                {quizError}
+              </div>
+            ) : null}
+
             <Dialog>
               <form>
                 <DialogTrigger asChild>
@@ -181,7 +205,7 @@ export default function ArticleHistory({
           type="submit"
           className="h-11 cursor-pointer rounded-xl bg-slate-700 px-5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:bg-slate-300"
           onClick={handleTakeQuiz}
-          disabled={loading}
+          disabled={loading || !contentData.trim()}
         >
           Take a quiz
         </Button>

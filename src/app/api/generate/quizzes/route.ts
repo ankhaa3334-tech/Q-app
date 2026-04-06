@@ -2,14 +2,23 @@ import { NextRequest } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 
 // The client gets the API key from the environment variable `GEMINI_API_KEY`.
-const ai = new GoogleGenAI({});
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+});
 
 export async function POST(request: NextRequest) {
   try {
+    if (!process.env.GEMINI_API_KEY) {
+      return Response.json(
+        { error: "GEMINI_API_KEY is missing in .env" },
+        { status: 500 }
+      );
+    }
+
     const body = await request.json();
     const { content } = body;
 
-    if (!content) {
+    if (!content || !content.trim()) {
       return Response.json({ error: "No message" }, { status: 400 });
     }
     const response = await ai.models.generateContent({
@@ -29,9 +38,17 @@ export async function POST(request: NextRequest) {
       .replace(/```\s*$/, "");
     console.log("Cleaned Text:", cleanedText);
     return Response.json({ result: cleanedText });
-  } catch (err) {
+  } catch (err: unknown) {
+    const error =
+      err instanceof Error
+        ? err
+        : new Error(typeof err === "string" ? err : "Unknown server error");
+    console.error("QUIZ GENERATE ERROR FULL:", err);
     return Response.json(
-      { error: "Server aldaa garlaa", details: String(err) },
+      {
+        error: error.message || "Server aldaa garlaa",
+        details: String(err),
+      },
       { status: 500 }
     );
   }
