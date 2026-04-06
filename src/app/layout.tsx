@@ -26,16 +26,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!clerkPubKey) throw new Error("Missing Clerk publishable key!");
+  const body = (
+    <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <SidebarProvider>{children}</SidebarProvider>
+    </body>
+  );
+
   return (
     <html lang="en">
-      <ClerkProvider publishableKey={clerkPubKey}>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
-          <SidebarProvider>{children}</SidebarProvider>
-        </body>
-      </ClerkProvider>
+      {clerkPubKey ? (
+        <ClerkProvider publishableKey={clerkPubKey}>{body}</ClerkProvider>
+      ) : (
+        body
+      )}
     </html>
   );
 }
