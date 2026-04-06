@@ -18,7 +18,7 @@ export default function Home() {
   const [selectedArticleId, setSelectedArticleId] = useState<string>("");
 
   return (
-    <div className="min-h-screen w-full bg-[#f6f7f8]">
+    <div className="min-h-screen w-full bg-transparent text-slate-100">
       <Header />
       {hasClerk ? (
         <>
@@ -40,12 +40,12 @@ export default function Home() {
           </SignedIn>
           <SignedOut>
             <div className="flex min-h-[calc(100vh-73px)] items-center justify-center px-4 py-10">
-              <Card className="w-full max-w-sm border border-slate-200 bg-white text-center shadow-sm">
+              <Card className="w-full max-w-sm border border-white/10 bg-white/8 text-center shadow-[0_24px_80px_rgba(2,6,23,0.5)] backdrop-blur-2xl">
                 <CardHeader className="gap-2">
                   <CardTitle className="text-xl font-semibold">
                     Sign in required 🔒
                   </CardTitle>
-                  <CardDescription className="text-sm text-slate-500">
+                  <CardDescription className="text-sm text-slate-400">
                     You need to be singed in to continue.
                     <br />
                     Please sign in to access this feature.
@@ -57,12 +57,12 @@ export default function Home() {
         </>
       ) : (
         <div className="flex min-h-[calc(100vh-73px)] items-center justify-center px-4 py-10">
-          <Card className="w-full max-w-lg border border-amber-200 bg-white text-center shadow-sm">
+          <Card className="w-full max-w-lg border border-white/10 bg-white/8 text-center shadow-[0_24px_80px_rgba(2,6,23,0.5)] backdrop-blur-2xl">
             <CardHeader className="gap-2">
-              <CardTitle className="text-xl font-semibold text-slate-950">
+              <CardTitle className="text-xl font-semibold text-slate-100">
                 Clerk тохируулаагүй байна
               </CardTitle>
-              <CardDescription className="text-sm text-slate-500">
+              <CardDescription className="text-sm text-slate-400">
                 Vercel дээр <code>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> болон
                 <code> CLERK_SECRET_KEY</code> env нэмбэл authentication ажиллана.
               </CardDescription>

@@ -133,15 +133,15 @@ export default function ArticleHistory({
   };
 
   return (
-    <Card className="w-full rounded-3xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
+    <Card className="w-full rounded-3xl border border-white/10 bg-white/8 shadow-[0_24px_70px_rgba(2,6,23,0.45)] backdrop-blur-2xl">
       <CardHeader className="space-y-3 px-6 pb-0 pt-6 sm:px-8 sm:pt-8">
         <div className="flex items-center gap-2.5">
           <GeminiIcon />
-          <CardTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-950">
+          <CardTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-100">
             Article Quiz Generator
           </CardTitle>
         </div>
-        <CardDescription className="flex items-center gap-2 text-sm text-slate-500">
+        <CardDescription className="flex items-center gap-2 text-sm text-slate-400">
           <BookIcon /> Summarized content
         </CardDescription>
       </CardHeader>
@@ -150,27 +150,27 @@ export default function ArticleHistory({
           <ArticleSkeleton />
         ) : (
           <div className="flex flex-col gap-4">
-            <div className="w-full text-[26px] font-semibold leading-8 tracking-[-0.02em] text-slate-950">
+            <div className="w-full text-[26px] font-semibold leading-8 tracking-[-0.02em] text-slate-100">
               {titleData}
             </div>
-            <div className="w-full rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-sm leading-6 text-slate-700">
+            <div className="w-full rounded-2xl border border-white/10 bg-slate-950/25 p-4 text-sm leading-6 text-slate-300 backdrop-blur-md">
               {summaryData}
             </div>
             <div className="flex w-full items-center gap-1.5">
               <FileIcon />
-              <Label htmlFor="article-content" className="text-sm font-medium text-slate-700">
+              <Label htmlFor="article-content" className="text-sm font-medium text-slate-300">
                 Article Content
               </Label>
             </div>
             <div
               id="article-content"
-              className="w-full rounded-2xl border border-slate-100 bg-white p-4 text-sm leading-6 text-slate-600"
+              className="w-full rounded-2xl border border-white/10 bg-slate-950/25 p-4 text-sm leading-6 text-slate-400 backdrop-blur-md"
             >
               <div className="line-clamp-5">{contentData}</div>
             </div>
 
             {quizError ? (
-              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                 {quizError}
               </div>
             ) : null}
@@ -180,17 +180,17 @@ export default function ArticleHistory({
                 <DialogTrigger asChild>
                   <Button
                     variant="outline"
-                    className="h-11 cursor-pointer rounded-xl border-slate-200 bg-white text-sm text-slate-700 transition-colors hover:bg-slate-50"
+                    className="h-11 cursor-pointer rounded-xl border-white/10 bg-white/6 text-sm text-slate-200 transition-colors hover:bg-white/10"
                   >
                     See more
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="border-slate-200 p-6 sm:max-w-3xl">
+                <DialogContent className="border-white/10 bg-slate-950/65 p-6 backdrop-blur-2xl sm:max-w-3xl">
                   <DialogHeader>
-                    <DialogTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-950">
+                    <DialogTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-100">
                       {titleData}
                     </DialogTitle>
-                    <div className="max-h-[60vh] overflow-y-auto pt-2 text-sm leading-6 text-slate-700">
+                    <div className="max-h-[60vh] overflow-y-auto pt-2 text-sm leading-6 text-slate-300">
                       {contentData}
                     </div>
                   </DialogHeader>
@@ -203,7 +203,7 @@ export default function ArticleHistory({
       <CardFooter className="justify-end px-6 pb-6 pt-0 sm:px-8 sm:pb-8">
         <Button
           type="submit"
-          className="h-11 cursor-pointer rounded-xl bg-slate-700 px-5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:bg-slate-300"
+          className="h-11 cursor-pointer rounded-xl bg-blue-500 px-5 text-sm font-medium text-slate-950 transition-colors hover:bg-blue-400 disabled:bg-slate-700 disabled:text-slate-400"
           onClick={handleTakeQuiz}
           disabled={loading || !contentData.trim()}
         >

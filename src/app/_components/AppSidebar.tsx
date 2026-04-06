@@ -51,29 +51,29 @@ export function AppSidebar({
 
   return (
     <Sidebar
-      className="border-r border-slate-200 bg-white"
+      className="border-r border-white/10 bg-slate-950/20 backdrop-blur-2xl"
       collapsible="offcanvas"
     >
-      <SidebarHeader className="border-b border-slate-100 bg-white px-5 py-5">
+      <SidebarHeader className="border-b border-white/10 bg-slate-950/25 px-5 py-5 backdrop-blur-xl">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold tracking-[-0.01em] text-slate-950">
+            <h2 className="text-base font-semibold tracking-[-0.01em] text-slate-100">
               History
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-400">
               Previously generated articles
             </p>
           </div>
           <SidebarTrigger
             variant="ghost"
             size="icon"
-            className="hidden h-9 w-9 rounded-md border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 md:flex"
+            className="hidden h-9 w-9 rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-slate-100 md:flex"
           >
             <PanelLeftIcon className="size-4" />
           </SidebarTrigger>
         </div>
       </SidebarHeader>
-      <SidebarContent className="bg-white px-3 py-4">
+      <SidebarContent className="bg-transparent px-3 py-4">
         {loading ? (
           <div className="mt-1.5 flex flex-col gap-4 px-2">
             {Array.from({ length: 30 }).map((_, index) => (
@@ -85,7 +85,7 @@ export function AppSidebar({
           </div>
         ) : articleData.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
-            <p className="text-sm font-medium text-slate-600">
+            <p className="text-sm font-medium text-slate-300">
               No history yet
             </p>
             <p className="text-xs text-slate-500">
@@ -103,9 +103,9 @@ export function AppSidebar({
                 variant="ghost"
                 key={index}
                 className={cn(
-                  "h-auto w-full justify-start rounded-xl px-3 py-3 text-left text-sm font-medium leading-5 text-slate-700 shadow-none transition-colors hover:bg-slate-100 hover:text-slate-950",
+                  "h-auto w-full justify-start rounded-xl border border-transparent bg-transparent px-3 py-3 text-left text-sm font-medium leading-5 text-slate-300 shadow-none transition-colors hover:bg-white/8 hover:text-slate-100",
                   article.id === selectedArticleId &&
-                    "bg-slate-100 text-slate-950"
+                    "border-white/12 bg-white/10 text-slate-100 backdrop-blur-md"
                 )}
               >
                 <span className="line-clamp-3 whitespace-normal break-words">

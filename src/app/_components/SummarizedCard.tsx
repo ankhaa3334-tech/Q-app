@@ -90,29 +90,29 @@ export default function SummarizedCard({
   };
 
   return (
-    <Card className="w-full rounded-3xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
+    <Card className="w-full rounded-3xl border border-white/10 bg-white/8 shadow-[0_24px_70px_rgba(2,6,23,0.45)] backdrop-blur-2xl">
       <CardHeader className="space-y-3 px-6 pb-0 pt-6 sm:px-8 sm:pt-8">
         <div className="flex items-center gap-2.5">
           <GeminiIcon />
-          <CardTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-950">
+          <CardTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-100">
             Article Quiz Generator
           </CardTitle>
         </div>
-        <CardDescription className="text-sm text-slate-500">
+        <CardDescription className="text-sm text-slate-400">
           Your article has been summarized. Review it, then generate a quiz.
         </CardDescription>
       </CardHeader>
 
       <CardContent className="flex flex-col gap-4 px-6 py-6 sm:px-8">
-        <CardDescription className="flex items-center gap-2 text-sm text-slate-500">
+        <CardDescription className="flex items-center gap-2 text-sm text-slate-400">
           <BookIcon /> Summarized content
         </CardDescription>
 
-        <div className="text-[26px] font-semibold leading-8 tracking-[-0.02em] text-slate-950">
+        <div className="text-[26px] font-semibold leading-8 tracking-[-0.02em] text-slate-100">
           {title}
         </div>
 
-        <div className="max-h-[360px] overflow-y-auto rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-sm leading-6 text-slate-700">
+        <div className="max-h-[360px] overflow-y-auto rounded-2xl border border-white/10 bg-slate-950/25 p-4 text-sm leading-6 text-slate-300 backdrop-blur-md">
           {summary}
         </div>
       </CardContent>
@@ -124,18 +124,18 @@ export default function SummarizedCard({
               <Button
                 type="button"
                 variant="outline"
-                className="h-11 w-full cursor-pointer rounded-xl border-slate-200 bg-white text-sm text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto"
+                className="h-11 w-full cursor-pointer rounded-xl border-white/10 bg-white/6 text-sm text-slate-200 transition-colors hover:bg-white/10 sm:w-auto"
               >
                 See content
               </Button>
             </DialogTrigger>
 
-            <DialogContent className="border-slate-200 p-6 sm:max-w-3xl">
+            <DialogContent className="border-white/10 bg-slate-950/65 p-6 backdrop-blur-2xl sm:max-w-3xl">
               <DialogHeader>
-                <DialogTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-950">
+                <DialogTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-100">
                   {title}
                 </DialogTitle>
-                <div className="max-h-[60vh] overflow-y-auto pt-2 text-sm leading-6 text-slate-700">
+                <div className="max-h-[60vh] overflow-y-auto pt-2 text-sm leading-6 text-slate-300">
                   {content}
                 </div>
               </DialogHeader>
@@ -145,7 +145,7 @@ export default function SummarizedCard({
 
         <Button
           type="button"
-          className="h-11 w-full cursor-pointer rounded-xl bg-slate-700 px-5 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:bg-slate-300 sm:w-auto"
+          className="h-11 w-full cursor-pointer rounded-xl bg-blue-500 px-5 text-sm font-medium text-slate-950 transition-colors hover:bg-blue-400 disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
           disabled={loading || !articleId}
           onClick={handleTakeQuiz}
         >

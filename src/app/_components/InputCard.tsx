@@ -94,15 +94,15 @@ export default function InputCard({
   };
 
   return (
-    <Card className="w-full rounded-3xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
+    <Card className="w-full rounded-3xl border border-white/10 bg-white/8 shadow-[0_24px_70px_rgba(2,6,23,0.45)] backdrop-blur-2xl">
       <CardHeader className="space-y-3 px-6 pb-0 pt-6 sm:px-8 sm:pt-8">
         <div className="flex items-center gap-2.5">
           <GeminiIcon />
-          <CardTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-950">
+          <CardTitle className="text-[24px] font-semibold tracking-[-0.02em] text-slate-100">
             Article Quiz Generator
           </CardTitle>
         </div>
-        <CardDescription className="max-w-2xl text-sm leading-6 text-slate-500">
+        <CardDescription className="max-w-2xl text-sm leading-6 text-slate-400">
           Paste your article below to generate a summarize and quiz question.
           Your articles will saved in the sidebar for future reference.
         </CardDescription>
@@ -114,7 +114,7 @@ export default function InputCard({
             <div className="grid gap-2.5">
               <div className="flex items-center gap-1.5">
                 <FileIcon />
-                <Label htmlFor="title" className="text-sm font-medium text-slate-700">
+                <Label htmlFor="title" className="text-sm font-medium text-slate-300">
                   Article Title
                 </Label>
               </div>
@@ -125,14 +125,14 @@ export default function InputCard({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="h-12 rounded-xl border-slate-200 bg-white px-4 text-sm shadow-none placeholder:text-slate-400 focus-visible:ring-1 focus-visible:ring-slate-300"
+                className="h-12 rounded-xl border-white/10 bg-slate-950/30 px-4 text-sm text-slate-100 shadow-none placeholder:text-slate-500 backdrop-blur-md focus-visible:ring-1 focus-visible:ring-blue-400"
               />
             </div>
 
             <div className="grid gap-2.5">
               <div className="flex items-center gap-1.5">
                 <FileIcon />
-                <Label htmlFor="content" className="text-sm font-medium text-slate-700">
+                <Label htmlFor="content" className="text-sm font-medium text-slate-300">
                   Article Content
                 </Label>
               </div>
@@ -141,7 +141,7 @@ export default function InputCard({
                 required
                 placeholder="Paste your article content here..."
                 value={content}
-                className="min-h-[260px] rounded-2xl border-slate-200 bg-white px-4 py-3 text-sm leading-6 shadow-none placeholder:text-slate-400 focus-visible:ring-1 focus-visible:ring-slate-300"
+                className="min-h-[260px] rounded-2xl border-white/10 bg-slate-950/30 px-4 py-3 text-sm leading-6 text-slate-100 shadow-none placeholder:text-slate-500 backdrop-blur-md focus-visible:ring-1 focus-visible:ring-blue-400"
                 onChange={(e) => setContent(e.target.value)}
               />
             </div>
@@ -152,7 +152,7 @@ export default function InputCard({
       <CardFooter className="justify-end px-6 pb-6 pt-0 sm:px-8 sm:pb-8">
         <Button
           type="button"
-          className="h-11 rounded-xl bg-slate-700 px-5 text-sm font-medium text-white shadow-none transition-colors hover:bg-slate-800 disabled:bg-slate-300"
+          className="h-11 rounded-xl bg-blue-500 px-5 text-sm font-medium text-slate-950 shadow-none transition-colors hover:bg-blue-400 disabled:bg-slate-700 disabled:text-slate-400"
           disabled={!title || !content || loading}
           onClick={handleGenerate}
         >
