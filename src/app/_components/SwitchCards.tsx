@@ -39,7 +39,7 @@ export default function SwitchCards({
     {
       question: string;
       selected: string;
-      correct: number;
+      correct: string;
       isCorrect: boolean;
     }[]
   >([]);

@@ -10,7 +10,7 @@ type QuickTestProps = {
   result: {
     question: string;
     selected: string;
-    correct: number;
+    correct: string;
     isCorrect: boolean;
   }[];
   setSelectedOptions: React.Dispatch<React.SetStateAction<number[]>>;
@@ -19,7 +19,7 @@ type QuickTestProps = {
       {
         question: string;
         selected: string;
-        correct: number;
+        correct: string;
         isCorrect: boolean;
       }[]
     >

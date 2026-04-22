@@ -30,11 +30,31 @@ type HistoryQuickTestProps = {
       {
         question: string;
         selected: string;
-        correct: number;
+        correct: string;
         isCorrect: boolean;
       }[]
     >
   >;
+};
+
+const getCorrectAnswerText = (question: QuizQuestion) => {
+  const rawAnswer = question.answer?.trim();
+
+  if (!rawAnswer) {
+    return "";
+  }
+
+  const parsedIndex = Number(rawAnswer);
+
+  if (
+    Number.isInteger(parsedIndex) &&
+    parsedIndex >= 0 &&
+    parsedIndex < question.options.length
+  ) {
+    return question.options[parsedIndex];
+  }
+
+  return rawAnswer;
 };
 
 export default function HistoryQuickTest({
@@ -48,17 +68,17 @@ export default function HistoryQuickTest({
   const currentQuestion = historyQuiz[currentQuestionIndex];
 
   const handleAnswerClick = (optionIndex: number) => {
-    const correctIndex = Number(currentQuestion.answer);
+    const selectedAnswer = currentQuestion.options[optionIndex];
+    const correctAnswer = getCorrectAnswerText(currentQuestion);
+
     setSelectedOptions((prev) => [...prev, optionIndex]);
     setResult((prev) => [
       ...prev,
       {
         question: currentQuestion.question,
-        selected: currentQuestion.options[optionIndex],
-        correct: correctIndex,
-        isCorrect:
-          currentQuestion.options[optionIndex] ===
-          currentQuestion.options[correctIndex],
+        selected: selectedAnswer,
+        correct: correctAnswer,
+        isCorrect: selectedAnswer === correctAnswer,
       },
     ]);
 
